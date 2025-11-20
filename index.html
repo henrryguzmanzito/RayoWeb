@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RayoBot — Dashboard & Landing</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <meta name="description" content="RayoBot — Powerful Discord moderation, music, leveling & tickets.">
+
+  <style>
+    :root{
+      --bg:#0f1115;
+      --panel:#16181d;
+      --muted:rgba(255,255,255,.72);
+      --glass: rgba(255,255,255,0.04);
+      --accent: #5865F2; /* Discord purple */
+      --accent-2: #6b9cff;
+      --radius: 12px;
+      --glass-strong: rgba(255,255,255,0.06);
+      --shadow: 0 8px 30px rgba(2,6,23,0.6);
+      --max-width:1100px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(88,101,242,0.06), transparent 10%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(107,156,255,0.03), transparent 10%),
+        var(--bg);
+      color:#e8eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:32px;
+      padding-bottom:80px;
+    }
+
+    .wrap{width:100%;max-width:var(--max-width);padding:28px;display:block}
+
+    /* Top bar */
+    header.topbar{
+      width:100%;
+      position:sticky;top:12px;
+      z-index:40;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+    }
+    .topbar .inner{
+      pointer-events:all;
+      width:100%;
+      max-width:var(--max-width);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      border:1px solid rgba(255,255,255,0.04);
+      padding:10px 14px;
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:20px;
+      box-shadow:0 6px 18px rgba(88,101,242,0.12);
+    }
+    .brand h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-0.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted);font-weight:500}
+
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .btn {
+      display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:inherit;text-decoration:none;font-weight:600;font-size:13px;
+      transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    .btn.primary{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;border:none;box-shadow:0 10px 30px rgba(88,101,242,0.12)
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Hero */
+    .hero{
+      display:flex;gap:28px;align-items:center;justify-content:space-between;width:100%;
+      padding:36px;border-radius:18px;background:linear-gradient(180deg,var(--glass),transparent);border:1px solid rgba(255,255,255,0.03);
+      box-shadow:var(--shadow);
+    }
+    .hero-left{max-width:56%}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(88,101,242,0.08);color:var(--accent);font-weight:700;font-size:12px;margin-bottom:12px}
+    .hero h2{font-size:34px;margin:0 0 10px 0;line-height:1.02}
+    .hero p.lead{color:var(--muted);margin:0 0 18px 0;font-weight:500}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-right{width:320px;display:flex;justify-content:center;align-items:center}
+    .card-status{
+      width:320px;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);text-align:center;
+    }
+    .status-row{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+    .chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600;font-size:13px}
+
+    /* Sections */
+    section{margin-top:8px}
+    .section-title{font-size:20px;margin:0 0 16px 0;font-weight:700}
+    .grid{display:grid;gap:18px}
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+    .cols-2{grid-template-columns:repeat(2,1fr)}
+    .cols-auto{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+    /* Feature card */
+    .feature{
+      padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .feature:hover{transform:translateY(-8px);box-shadow:0 14px 40px rgba(2,6,23,0.6)}
+    .feature .icon{width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+    .feature h4{margin:0 0 8px 0}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Commands accordion */
+    .accordion{display:flex;flex-direction:column;gap:10px}
+    .acc-item{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .acc-head{
+      display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;
+    }
+    .acc-head h5{margin:0;font-size:15px}
+    .acc-body{padding:12px 16px;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted);font-size:14px;display:none}
+    .acc-open .acc-body{display:block}
+    .badge{font-family:monospace;background:rgba(0,0,0,0.25);padding:6px 8px;border-radius:8px;font-size:13px}
+
+    /* Support */
+    .support{
+      display:flex;align-items:stretch;gap:18px;
+    }
+    .support .panel{flex:1;padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .support .links{display:flex;gap:10px;flex-wrap:wrap}
+
+    /* Floating nav bottom */
+    .floating{
+      position:fixed;left:50%;transform:translateX(-50%);bottom:18px;padding:10px 18px;border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);
+      display:flex;gap:12px;z-index:60;backdrop-filter: blur(8px)
+    }
+    .floating a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:inherit;font-weight:700}
+    .floating a.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 12px 30px rgba(88,101,242,0.12)}
+
+    footer.site-footer{padding:22px;border-radius:12px;background:transparent;width:100%;max-width:var(--max-width);display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted)}
+    footer a{color:var(--muted);text-decoration:none}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero-left{max-width:100%}
+      .hero-right{width:100%}
+      .cols-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .topbar .inner{padding:10px}
+      .brand h1{font-size:14px}
+      .hero h2{font-size:22px}
+      .cols-3{grid-template-columns:1fr}
+      .floating{left:16px;transform:none}
+    }
+
+    /* small accessibility focus */
+    a:focus, button:focus{outline:3px solid rgba(88,101,242,0.18);outline-offset:3px}
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar" aria-hidden="false">
+    <div class="inner wrap" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><i class="fas fa-bolt" style="font-size:18px"></i></div>
+        <div>
+          <h1>RayoBot</h1>
+          <p>Moderation • Music • Tickets • Leveling</p>
+        </div>
+      </div>
+
+      <div class="top-actions" role="navigation" aria-label="Top actions">
+        <a class="btn ghost" href="#support"><i class="fas fa-life-ring"></i> Support</a>
+        <a class="btn" href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i> Join Server</a>
+        <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&permissions=8&scope=bot" target="_blank" rel="noopener noreferrer"><i class="fas fa-plus"></i> Add RayoBot</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div class="eyebrow">Powered • RayoBot</div>
+        <h2 id="hero-title">RayoBot — Your server's all-in-one Discord assistant</h2>
+        <p class="lead">Moderation, music, leveling, tickets and more. Built to be fast, safe and simple to use. Configure with commands or let RayoBot handle everything automatically.</p>
+
+        <div class="hero-ctas">
+          <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&permissions=8&scope=bot" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> Invite</a>
+          <a class="btn" href="#features"><i class="fas fa-star"></i> Features</a>
+          <a class="btn" id="view-commands"><i class="fas fa-terminal"></i> Commands</a>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="chip">Prefix: <strong style="margin-left:8px">></strong></div>
+          <div class="chip">Commands: <strong style="margin-left:8px">588</strong></div>
+          <div class="chip">Status: <strong style="margin-left:8px;color:#8ff5a3">Online</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <div class="card-status" role="status" aria-live="polite">
+          <strong>RayoBot Status</strong>
+          <div class="status-row">
+            <div>
+              <div class="badge">Uptime</div>
+              <div style="margin-top:6px;font-weight:700">99.98%</div>
+            </div>
+            <div>
+              <div class="badge">Shards</div>
+              <div style="margin-top:6px;font-weight:700">3</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--muted)">Running moderation, music streams and ticket workers.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" aria-labelledby="features-title">
+      <h3 class="section-title" id="features-title">Características principales</h3>
+      <div class="grid cols-auto" style="margin-top:10px">
+        <div class="feature">
+          <div class="icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Moderación poderosa</h4>
+          <p>Auto-moderation, warnings, automutes, blacklists, antinuke y herramientas para mantener tu servidor seguro.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon"><i class="fas fa-music"></i></div>
+          <h4>Música 24/7</h4>
+          <p>Playlists, cola, filtros y reproducción estable desde YouTube y plataformas compatibles.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon"><i class="fas fa-ticket-alt"></i></div>
+          <h4>Tickets & Support</h4>
+          <p>Systema de tickets totalmente configurable con claim, close, transcript y logs.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon"><i class="fas fa-chart-line"></i></div>
+          <h4>Utilities</h4>
+          <p>Encuestas, recordatorios, traducir, clima y más comandos útiles para tu comunidad.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon"><i class="fas fa-gamepad"></i></div>
+          <h4>Fun & Games</h4>
+          <p>Juegos, trivias, minijuegos y comandos de entretenimiento para mantener activa la comunidad.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon"><i class="fas fa-cogs"></i></div>
+          <h4>Integraciones</h4>
+          <p>Vincula redes sociales, alertas y soporte para plataformas externas (TikTok, Kick, IG, etc.).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section id="commands" aria-labelledby="commands-title">
+      <h3 class="section-title" id="commands-title">Comandos destacados</h3>
+
+      <div class="grid cols-2" style="margin-top:10px;align-items:start">
+        <div>
+          <div class="accordion" id="accordion">
+            <!-- item -->
+            <div class="acc-item" data-key="help">
+              <div class="acc-head" role="button" tabindex="0" aria-expanded="false">
+                <h5>/help <span style="color:var(--muted);font-weight:600;margin-left:8px">— Muestra todos los comandos</span></h5>
+                <div class="badge">Uso: &gt;help</div>
+              </div>
+              <div class="acc-body">
+                Muestra la lista completa de comandos del bot, categorias y ayuda detallada. Ej: <code>&gt;help moderation</code>
+              </div>
+            </div>
+
+            <div class="acc-item" data-key="play">
+              <div class="acc-head" role="button" tabindex="0" aria-expanded="false">
+                <h5>/play <span style="color:var(--muted);font-weight:600;margin-left:8px">— Música</span></h5>
+                <div class="badge">Uso: &gt;play [link|busqueda]</div>
+              </div>
+              <div class="acc-body">
+                Comandos: play, search, loop, autoplay, nowplaying, shuffle, stop, skip, join, disconnect, queue, volume, filters...
+              </div>
+            </div>
+
+            <div class="acc-item" data-key="moderation">
+              <div class="acc-head" role="button" tabindex="0" aria-expanded="false">
+                <h5>/moderation <span style="color:var(--muted);font-weight:600;margin-left:8px">— Herramientas de moderación</span></h5>
+                <div class="badge">Ej: &gt;ban @user [motivo]</div>
+              </div>
+              <div class="acc-body">
+                Include: warn, clearwarns, ban, kick, mute, nick, role management, slowmode, lock, clear, etc.
+              </div>
+            </div>
+
+            <div class="acc-item" data-key="antinuke">
+              <div class="acc-head" role="button" tabindex="0" aria-expanded="false">
+                <h5>/antinuke <span style="color:var(--muted);font-weight:600;margin-left:8px">— Protección anti-abuso</span></h5>
+                <div class="badge">Uso: &gt;antinuke enable</div>
+              </div>
+              <div class="acc-body">
+                Protege contra cambios masivos en roles y bans, permite whitelist y modos nocturnos de seguridad.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Quick command reference / search -->
+          <div style="padding:16px;border-radius:12px;background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)">
+            <label for="cmd-search" style="display:block;margin-bottom:8px;font-weight:700">Buscar comando</label>
+            <input id="cmd-search" type="search" placeholder="Buscar comandos (ej. play, ban, ticket)" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+
+            <div id="search-results" style="margin-top:12px;display:grid;gap:8px"></div>
+
+            <div style="margin-top:14px;color:var(--muted);font-size:13px">
+              Consejo: escribe el nombre del comando para ver ejemplos rápidos y usos comunes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" aria-labelledby="support-title">
+      <h3 class="section-title" id="support-title">Soporte</h3>
+      <div class="support" style="margin-top:10px">
+        <div class="panel">
+          <h4 style="margin-top:0">Únete al servidor</h4>
+          <p style="color:var(--muted)">Para soporte en vivo, guías, actualizaciones y comunidad. También puedes crear tickets desde dentro del servidor.</p>
+          <div class="links" style="margin-top:12px">
+            <a class="btn" href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i> Discord</a>
+            <a class="btn" href="https://www.tiktok.com/@rayumacuin5" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i> TikTok</a>
+            <a class="btn" href="https://kick.com/rayu3" target="_blank" rel="noopener noreferrer"><i class="fas fa-play"></i> Kick</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4 style="margin-top:0">Contacto directo</h4>
+          <p style="color:var(--muted)">Reporta bugs, solicita features o consigue ayuda rápida.</p>
+          <div style="margin-top:12px">
+            <div style="display:flex;gap:8px;margin-bottom:10px"><span class="badge">Owner</span><strong style="margin-left:8px">Henrry</strong></div>
+            <a class="btn ghost" href="https://guns.lol/henrryg" target="_blank" rel="noopener noreferrer"><i class="fas fa-link"></i> Perfil</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating nav -->
+  <nav class="floating" role="navigation" aria-label="Main navigation">
+    <a href="#top" class="active"><i class="fas fa-home"></i><span class="nav-text">Home</span></a>
+    <a href="#features"><i class="fas fa-star"></i><span class="nav-text">Features</span></a>
+    <a href="#commands"><i class="fas fa-terminal"></i><span class="nav-text">Commands</span></a>
+    <a href="#support"><i class="fas fa-life-ring"></i><span class="nav-text">Support</span></a>
+  </nav>
+
+  <footer class="site-footer" role="contentinfo">
+    <div>Made with ❤️ by Henrry</div>
+    <div><a href="https://guns.lol/henrryg" target="_blank" rel="noopener noreferrer">guns.lol/henrryg</a></div>
+  </footer>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href=a.getAttribute('href');
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const el=document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+          // update floating nav active
+          document.querySelectorAll('.floating a').forEach(x=>x.classList.remove('active'));
+          a.classList.add('active');
+        }
+      });
+    });
+
+    // Accordion behavior (keyboard + click)
+    document.querySelectorAll('.acc-item').forEach(item=>{
+      const head=item.querySelector('.acc-head');
+      head.addEventListener('click', ()=> toggle(item));
+      head.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(item); }
+      });
+      function toggle(it){
+        const open = it.classList.contains('acc-open');
+        // close others
+        document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('acc-open'));
+        if(!open){ it.classList.add('acc-open'); head.setAttribute('aria-expanded','true'); } 
+        else { it.classList.remove('acc-open'); head.setAttribute('aria-expanded','false'); }
+      }
+    });
+
+    // Stagger reveal using IntersectionObserver
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.opacity = '1';
+          entry.target.style.transition = 'opacity .5s ease, transform .6s cubic-bezier(.2,.9,.3,1)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+
+    document.querySelectorAll('.feature, .hero, .card-status, .panel').forEach(el=>{
+      el.style.transform = 'translateY(18px)';
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+
+    // Simple command search (client-side)
+    const commands = [
+      {k:'help', t:'Muestra todos los comandos', u:'>help'},
+      {k:'play', t:'Reproducir música (play, skip, queue)', u:'>play [link|busqueda]'},
+      {k:'ban', t:'Banear usuario', u:'>ban @user [motivo]'},
+      {k:'ticket', t:'Sistema de tickets (setup, close, claim)', u:'>ticket setup'},
+      {k:'antinuke', t:'Protección anti-ataques masivos', u:'>antinuke enable'},
+      {k:'level', t:'Sistema de niveles y recompensas', u:'>level status'},
+    ];
+    const input = document.getElementById('cmd-search');
+    const results = document.getElementById('search-results');
+    if(input){
+      input.addEventListener('input', ()=>{
+        const q = input.value.trim().toLowerCase();
+        results.innerHTML='';
+        if(!q) return;
+        const found = commands.filter(c=> c.k.includes(q) || c.t.toLowerCase().includes(q));
+        found.forEach(c=>{
+          const el = document.createElement('div');
+          el.style.padding='10px'; el.style.borderRadius='10px';
+          el.style.background='rgba(255,255,255,0.02)'; el.style.border='1px solid rgba(255,255,255,0.02)';
+          el.innerHTML = `<strong style="display:block">${c.k} <span style="color:var(--muted);font-weight:600;margin-left:8px">${c.u}</span></strong><div style="color:var(--muted);margin-top:6px">${c.t}</div>`;
+          results.appendChild(el);
+        });
+        if(found.length===0){
+          results.innerHTML = `<div style="color:var(--muted)">No se encontraron comandos</div>`;
+        }
+      });
+    }
+
+    // Ensure floating nav highlights on scroll
+    const sections = document.querySelectorAll('main section');
+    window.addEventListener('scroll', ()=>{
+      let current = null;
+      sections.forEach(s=>{
+        const rect=s.getBoundingClientRect();
+        if(rect.top <= 120) current = s;
+      });
+      if(current){
+        document.querySelectorAll('.floating a').forEach(x=>x.classList.remove('active'));
+        const id = current.getAttribute('id') || 'top';
+        const link = document.querySelector('.floating a[href="#'+id+'"]') || document.querySelector('.floating a[href="#top"]');
+        if(link) link.classList.add('active');
+      }
+    }, {passive:true});
+  </script>
+</body>
+</html>
