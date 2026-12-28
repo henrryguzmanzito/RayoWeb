@@ -28,7 +28,7 @@
 
     /* Reset */
     *{box-sizing:border-box}
-    html,body{height:100%}
+    html{height:100%}
     body{
       margin:0;
       min-height:100%;
@@ -65,7 +65,7 @@
       align-items:center;
       justify-content:space-between;
       gap:12px;
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      background:rgba(22,24,29,0.88);
       border:1px solid rgba(255,255,255,0.04);
       padding:10px 14px;
       border-radius:14px;
@@ -116,7 +116,9 @@
     .chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600;font-size:13px}
 
     /* Sections */
-    section{margin-top:8px}
+    section{margin-top:32px}
+    section.hero{margin-top:8px}
+    #top,section[id]{scroll-margin-top:110px}
     .section-title{font-size:20px;margin:0 0 16px 0;font-weight:700}
     .grid{display:grid;gap:18px}
     .cols-3{grid-template-columns:repeat(3,1fr)}
@@ -155,7 +157,7 @@
     /* Floating nav bottom */
     .floating{
       position:fixed;left:50%;transform:translateX(-50%);bottom:18px;padding:10px 18px;border-radius:999px;
-      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);
+      background:rgba(22,24,29,0.88);border:1px solid rgba(255,255,255,0.04);
       display:flex;gap:12px;z-index:60;backdrop-filter: blur(8px)
     }
     .floating a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:inherit;font-weight:700}
@@ -170,13 +172,23 @@
       .hero-left{max-width:100%}
       .hero-right{width:100%}
       .cols-3{grid-template-columns:repeat(2,1fr)}
+      .hero-right,.card-status{width:100%}
     }
     @media (max-width:640px){
+      .wrap{padding:16px}
       .topbar .inner{padding:10px}
+      .brand p,.top-actions .btn.ghost,.top-actions .join-text{display:none}
+      .topbar .inner,.brand{gap:8px}
+      .top-actions .btn{white-space:nowrap;gap:6px;padding:8px 10px}
+      .hero{padding:20px}
+      .support{flex-direction:column}
+      .acc-head{flex-wrap:wrap;gap:8px}
       .brand h1{font-size:14px}
       .hero h2{font-size:22px}
-      .cols-3{grid-template-columns:1fr}
-      .floating{left:16px;transform:none}
+      .cols-2,.cols-3{grid-template-columns:minmax(0,1fr)}
+      .floating{left:12px;right:12px;transform:none;padding:6px;gap:4px;border-radius:16px;justify-content:space-between}
+      .floating a{flex:1;min-width:0;flex-direction:column;gap:4px;padding:8px 2px;font-size:11px}
+      .site-footer{flex-wrap:wrap}
     }
 
     /* small accessibility focus */
@@ -198,8 +210,8 @@
 
       <div class="top-actions" role="navigation" aria-label="Top actions">
         <a class="btn ghost" href="#support"><i class="fas fa-life-ring"></i> Support</a>
-        <a class="btn" href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i> Join Server</a>
-        <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&permissions=8&scope=bot" target="_blank" rel="noopener noreferrer"><i class="fas fa-plus"></i> Add RayoBot</a>
+        <a class="btn" href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer" aria-label="Join Server"><i class="fab fa-discord"></i><span class="join-text">Join Server</span></a>
+        <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&amp;permissions=8&amp;scope=bot" target="_blank" rel="noopener noreferrer"><i class="fas fa-plus"></i> Add RayoBot</a>
       </div>
     </div>
   </header>
@@ -213,13 +225,13 @@
         <p class="lead">Moderation, music, leveling, tickets and more. Built to be fast, safe and simple to use. Configure with commands or let RayoBot handle everything automatically.</p>
 
         <div class="hero-ctas">
-          <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&permissions=8&scope=bot" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> Invite</a>
+          <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&amp;permissions=8&amp;scope=bot" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> Invite</a>
           <a class="btn" href="#features"><i class="fas fa-star"></i> Features</a>
-          <a class="btn" id="view-commands"><i class="fas fa-terminal"></i> Commands</a>
+          <a class="btn" id="view-commands" href="#commands"><i class="fas fa-terminal"></i> Commands</a>
         </div>
 
         <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-          <div class="chip">Prefix: <strong style="margin-left:8px">></strong></div>
+          <div class="chip">Prefix: <strong style="margin-left:8px">&gt;</strong></div>
           <div class="chip">Commands: <strong style="margin-left:8px">588</strong></div>
           <div class="chip">Status: <strong style="margin-left:8px;color:#8ff5a3">Online</strong></div>
         </div>
@@ -262,7 +274,7 @@
         <div class="feature">
           <div class="icon"><i class="fas fa-ticket-alt"></i></div>
           <h4>Tickets & Support</h4>
-          <p>Systema de tickets totalmente configurable con claim, close, transcript y logs.</p>
+          <p>Sistema de tickets totalmente configurable con claim, close, transcript y logs.</p>
         </div>
 
         <div class="feature">
@@ -299,7 +311,7 @@
                 <div class="badge">Uso: &gt;help</div>
               </div>
               <div class="acc-body">
-                Muestra la lista completa de comandos del bot, categorias y ayuda detallada. Ej: <code>&gt;help moderation</code>
+                Muestra la lista completa de comandos del bot, categorías y ayuda detallada. Ej: <code>&gt;help moderation</code>
               </div>
             </div>
 
@@ -391,6 +403,14 @@
   </footer>
 
   <script>
+    // Section picked from a link; stays highlighted until the user scrolls themselves
+    let picked = null;
+    ['wheel','touchmove','keydown'].forEach(t=> window.addEventListener(t, ()=>{ picked = null; }, {passive:true}));
+    function highlightNav(id){
+      const link = document.querySelector('.floating a[href="#'+id+'"]') || document.querySelector('.floating a[href="#top"]');
+      document.querySelectorAll('.floating a').forEach(x=> x.classList.toggle('active', x === link));
+    }
+
     // Smooth scroll for internal links
     document.querySelectorAll('a[href^="#"]').forEach(a=>{
       a.addEventListener('click', e=>{
@@ -398,10 +418,11 @@
         if(href.startsWith('#')){
           e.preventDefault();
           const el=document.querySelector(href);
-          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
-          // update floating nav active
-          document.querySelectorAll('.floating a').forEach(x=>x.classList.remove('active'));
-          a.classList.add('active');
+          if(el){
+            picked = el.id;
+            highlightNav(picked);
+            el.scrollIntoView({behavior:'smooth',block:'start'});
+          }
         }
       });
     });
@@ -414,11 +435,13 @@
         if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(item); }
       });
       function toggle(it){
-        const open = it.classList.contains('acc-open');
-        // close others
-        document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('acc-open'));
-        if(!open){ it.classList.add('acc-open'); head.setAttribute('aria-expanded','true'); } 
-        else { it.classList.remove('acc-open'); head.setAttribute('aria-expanded','false'); }
+        const open = !it.classList.contains('acc-open');
+        // open this item and close the others, keeping aria-expanded in sync
+        document.querySelectorAll('.acc-item').forEach(i=>{
+          const isOpen = i === it && open;
+          i.classList.toggle('acc-open', isOpen);
+          i.querySelector('.acc-head').setAttribute('aria-expanded', String(isOpen));
+        });
       }
     });
 
@@ -430,6 +453,10 @@
           entry.target.style.opacity = '1';
           entry.target.style.transition = 'opacity .5s ease, transform .6s cubic-bezier(.2,.9,.3,1)';
           observer.unobserve(entry.target);
+          // drop the inline styles afterwards so the CSS :hover effects work
+          setTimeout(()=>{
+            entry.target.style.transform = entry.target.style.opacity = entry.target.style.transition = '';
+          }, 650);
         }
       });
     }, {threshold:0.12});
@@ -473,17 +500,15 @@
     // Ensure floating nav highlights on scroll
     const sections = document.querySelectorAll('main section');
     window.addEventListener('scroll', ()=>{
+      if(picked){ highlightNav(picked); return; }
       let current = null;
       sections.forEach(s=>{
         const rect=s.getBoundingClientRect();
         if(rect.top <= 120) current = s;
       });
-      if(current){
-        document.querySelectorAll('.floating a').forEach(x=>x.classList.remove('active'));
-        const id = current.getAttribute('id') || 'top';
-        const link = document.querySelector('.floating a[href="#'+id+'"]') || document.querySelector('.floating a[href="#top"]');
-        if(link) link.classList.add('active');
-      }
+      // the last section can be too short to ever reach the top
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length-1];
+      highlightNav((current && current.id) || 'top');
     }, {passive:true});
   </script>
 </body>
