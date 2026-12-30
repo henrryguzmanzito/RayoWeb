@@ -3,120 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RayoBot, bot de Discord</title>
-  <meta name="description" content="Bot de Discord para moderación, música, tickets y niveles. Lista de comandos e invitación.">
-  <meta name="theme-color" content="#2b2d31">
+  <title>RayoBot: moderación, música y tickets para Discord</title>
+  <meta name="description" content="RayoBot cuida y anima tu servidor de Discord: moderación, antinuke, música, tickets y niveles.">
+  <meta name="theme-color" content="#4a3fdc">
   <meta property="og:title" content="RayoBot">
-  <meta property="og:description" content="Bot de Discord para moderación, música, tickets y niveles.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M19 2 6 18h8l-2 12 14-17h-9z' fill='%23f2c230'/%3E%3C/svg%3E">
+  <meta property="og:description" content="El bot que cuida y anima tu servidor de Discord.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234a3fdc'/%3E%3Cpath d='M18 5 8 18h6l-2 9 12-14h-7z' fill='%23ffd23f' stroke='%23ffd23f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#2b2d31;--field:#1f2024;--line:#43454c;--text:#e3e5e8;--dim:#b0b4bb;--link:#9db4ff;--bolt:#f2c230}
+    :root{color-scheme:dark;--sky:#4a3fdc;--night:#17182d;--panel:#212340;--line:#363960;--text:#f4f4ff;--dim:#bcbee0;--bolt:#ffd23f;--ink:#1a1838}
     *{box-sizing:border-box}
-    html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-    body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 'Schibsted Grotesk',system-ui,sans-serif}
-    h1,h2,h3,p,ul{margin:0}
-    ul{padding:0;list-style:none}
-    a{color:var(--link);text-underline-offset:3px}
-    button,input{font:inherit;color:inherit}
-    :focus-visible{outline:2px solid var(--bolt);outline-offset:2px}
-    .in{max-width:980px;margin:0 auto;padding:0 24px}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.6 'Rubik',system-ui,sans-serif;overflow-x:clip}
+    h1,h2,h3,p,ul,dl,dd{margin:0} ul{padding:0;list-style:none}
+    h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+    h2{font-size:clamp(28px,3.6vw,42px)}
+    a{color:inherit} button,input{font:inherit;color:inherit} button{cursor:pointer}
+    :focus-visible{outline:3px solid var(--bolt);outline-offset:3px;border-radius:6px}
+    .in{width:min(100%,1180px);margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+    .defs{position:absolute;width:0;height:0}
 
-    header .in{display:flex;align-items:center;gap:24px;padding-top:18px;padding-bottom:18px}
-    .brand{display:flex;align-items:center;gap:7px;margin-right:auto;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
-    .brand svg{width:20px;height:20px}
-    header nav{display:flex;gap:24px}
-    header nav a,.lang{color:var(--dim);text-decoration:none;padding:10px 0}
-    header nav a:hover,.lang:hover{color:var(--text)}
-    .lang{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;text-align:right}
+    .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;background:var(--bolt);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+    .cta:hover{background:#ffe07a}
+    .alt{display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:14px;background:#3429b4;font-weight:700;text-decoration:none}
+    .alt:hover{background:#2a2098}
 
-    .intro{padding-top:40px;padding-bottom:52px}
-    .intro h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;max-width:26ch}
-    .intro p{color:var(--dim);max-width:60ch;margin-top:12px}
-    .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
-    .invite{background:var(--bolt);color:#1f2024;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:6px}
-    .invite:hover{background:#ffd65c}
+    .sky{background:var(--sky);position:relative;overflow:hidden}
+    .clouds{display:block;position:absolute;left:0;bottom:-1px;width:100%;min-width:900px;height:clamp(90px,11vw,160px)}
+    header{display:flex;align-items:center;gap:30px;height:84px}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
+    .brand svg{width:32px;height:37px}
+    header nav{display:flex;gap:28px} header nav a{text-decoration:none;font-weight:500;padding:10px 0}
+    header nav a:hover{color:var(--bolt)}
+    #lang{background:none;border:0;min-width:44px;min-height:44px;font-weight:500} #lang:hover{color:var(--bolt)}
+    header .cta{min-height:44px;padding:0 18px;border-radius:12px}
 
-    .ref{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 48px}
-    .ref::before{content:'';grid-column:1/-1;border-top:1px solid var(--line);margin-bottom:32px}
-    .side{position:sticky;top:20px;align-self:start}
-    .side a{display:block;color:var(--dim);text-decoration:none;padding:5px 0}
-    .side a:hover{color:var(--text)}
-    .side h2,.support h2{font-size:18px;line-height:1.5;margin-bottom:6px}
-    .find input{width:100%;height:44px;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:0 12px}
-    .find input::placeholder{color:var(--dim)}
-    .find p{color:var(--dim);font-size:14px;margin-top:8px}
-    .group{margin-top:34px}
-    .group h3{font-size:18px}
-    .group>p{color:var(--dim);margin-bottom:8px;max-width:64ch}
-    .group li{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 20px;align-items:baseline}
-    .group li button{justify-self:start;text-align:left;background:none;border:0;border-radius:4px;padding:6px 8px;margin-left:-8px;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
-    .group li button:hover{background:var(--field)}
-    .group li span{color:var(--dim)}
-    .group li span.ok{color:var(--bolt)}
-    #none{margin-top:28px;color:var(--dim)}
+    .hero{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:32px;align-items:center;padding-block:36px clamp(120px,15vw,210px)}
+    .hero h1{font-size:clamp(36px,5.3vw,62px)}
+    .hero p{font-size:19px;color:#dedcff;max-width:46ch;margin-top:20px}
+    .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .hero .note{font-size:15px;margin-top:16px}
+    .scene{width:100%;max-width:470px;justify-self:center;overflow:visible}
+    .float{animation:float 5s ease-in-out infinite}
+    .lids{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes float{50%{transform:translateY(-12px)}}
+    @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 
-    .support{margin-top:56px;border-top:1px solid var(--line);padding-top:28px;padding-bottom:56px}
-    .support p{max-width:62ch}
-    .support p+p{margin-top:8px;color:var(--dim)}
+    .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,96px);align-items:center;padding-block:clamp(44px,6vw,76px)}
+    .flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)} .flip .copy{order:2}
+    .copy p{color:var(--dim);margin-top:16px;max-width:44ch;font-size:18px}
+    .cmd{display:inline-flex;align-items:center;gap:14px;margin-top:24px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+    .cmd:hover{border-color:var(--bolt)}
+    code{font:500 16px 'Rubik',sans-serif} .cmd span{color:var(--bolt);font-weight:500;font-size:15px}
 
-    @media (max-width:720px){
-      .in{padding-left:18px;padding-right:18px}
-      header nav{gap:18px} header .in{gap:12px;padding-top:10px;padding-bottom:10px}
-      .intro{padding-top:24px;padding-bottom:36px} .intro h1{font-size:25px}
-      .ref{grid-template-columns:minmax(0,1fr)}
-      .ref::before{margin-bottom:24px}
-      .side{position:static;margin-bottom:18px}
-      .side nav{display:flex;flex-wrap:wrap;gap:0 18px}
-      .side a{padding:9px 0}
-      .group li{grid-template-columns:minmax(0,1fr);padding:5px 0}
-      .group li button{padding:8px 8px 2px}
+    /* Discord examples */
+    .shot{position:relative} .shot.has{padding-top:92px}
+    .peek{position:absolute;top:-22px;right:26px;width:132px}
+    .dc{position:relative;background:#313338;border-radius:16px;overflow:hidden;font-size:16px;line-height:1.4;box-shadow:0 24px 50px #0b0c1a88}
+    .ch{padding:13px 18px;background:#2b2d31;font-weight:500;color:#f2f3f5} .ch>span:first-child{color:#949ba4;margin-right:4px}
+    .ms{padding:20px 18px 24px;display:grid;gap:20px}
+    .m{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px} .av{width:40px;height:40px;display:block}
+    .m b{font-weight:500} .m p{color:#dbdee1}
+    .app{font:500 11px/1 'Rubik';background:#5865f2;color:#fff;border-radius:4px;padding:3px 5px;margin-left:7px;vertical-align:2px}
+    .emb{background:#2b2d31;border-left:4px solid;border-radius:5px;padding:13px 16px;margin-top:6px;max-width:400px}
+    .emb strong{display:block;font-weight:700} .emb>p{margin-top:4px}
+    dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin-top:8px} dt{color:#a5abb4} dd{color:#f2f3f5}
+    .song{display:flex;gap:13px;align-items:center} .song svg{width:58px;flex:none} .song small,.rank small,.sub{color:#a5abb4!important;font-size:14px}
+    .bar{height:7px;border-radius:9px;background:#484b52;margin-top:12px;overflow:hidden} .bar i{display:block;height:100%;border-radius:9px;background:var(--bolt)}
+    .times{display:flex;justify-content:space-between;color:#a5abb4;font-size:13px;margin-top:5px}
+    .ctl{display:flex;justify-content:center;gap:8px} .ctl span{background:#3f4248;border-radius:8px;padding:8px 13px;display:flex} .ctl svg{width:17px;fill:#fff} .sub{margin-top:8px}
+    .btns{display:flex;gap:8px;margin-top:9px} .btns span{padding:7px 15px;border-radius:7px;font-weight:500;color:#fff} .go{background:#23804a} .no{background:#c9353a}
+    .rank{display:flex;gap:14px;align-items:center;background:#1e1f22;border-radius:12px;padding:16px;margin-top:8px;max-width:400px} .rank .av{width:54px;height:54px;flex:none} .rank>div{flex:1;min-width:0}
+    .rt{display:flex;justify-content:space-between} .rt span{color:var(--bolt);font-weight:500} .rank .bar{margin:7px 0 5px}
+
+    .extra{padding-block:clamp(44px,6vw,76px)}
+    .extra ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin-top:32px}
+    .extra li{display:flex;gap:14px;align-items:center;font-weight:500;font-size:18px} .extra li svg{width:42px;flex:none}
+
+    .cmds{background:var(--panel);padding-block:clamp(60px,8vw,96px);margin-top:40px}
+    .chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px} .chead p{color:var(--dim);margin-top:10px}
+    #q{width:min(100%,340px);height:52px;border-radius:13px;border:1px solid #6a6e9c;background:var(--night);padding:0 17px} #q::placeholder{color:var(--dim)}
+    #cats{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
+    #cats button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#2f325a;font-weight:500} #cats button:hover{background:#3b3f70}
+    #cats button[aria-pressed=true]{background:var(--bolt);color:var(--ink)}
+    #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+    #list button{display:flex;flex-direction:column;text-align:left;border:0;border-radius:13px;background:var(--night);padding:13px 18px} #list button:hover{background:#0f1021}
+    #list code{overflow-wrap:anywhere} #list span{color:var(--dim);font-size:16px} #list span.ok{color:var(--bolt)}
+    #none{color:var(--dim)}
+
+    .end{text-align:center;padding:70px 0 clamp(130px,15vw,210px)} .end .in>svg{width:140px} .end h2{margin-top:14px} .end .acts{justify-content:center}
+    footer{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:20px 40px;color:var(--dim);font-size:16px} footer p{margin-right:auto} footer a{text-underline-offset:4px} footer a:hover{color:var(--bolt)} footer .fine{flex-basis:100%;font-size:14px}
+
+    @media (max-width:860px){
+      header nav{display:none} header{gap:10px;height:72px}
+      .hero,.feat,.flip{grid-template-columns:minmax(0,1fr)} .flip .copy{order:0}
+      .hero{padding-top:16px;gap:20px} .scene{max-width:330px}
+      .extra ul{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
-    @media (max-width:360px){header nav a[href="#support"]{display:none}}
+    @media (max-width:560px){
+      .hero .acts a{flex:1 1 100%;justify-content:center} .extra ul,#list{grid-template-columns:minmax(0,1fr);} .extra ul{gap:18px}
+      .brand{font-size:19px} .brand svg{width:26px;height:30px} header .cta{padding:0 14px;font-size:16px}
+      .ms{padding-inline:14px} .m{gap:11px} .copy p{font-size:17px} #q{width:100%}
+    }
+    @media (max-width:360px){header{gap:4px} header .cta{padding:0 11px;font-size:15px} .brand{font-size:17px;gap:5px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .float,.lids{animation:none}}
   </style>
 </head>
 <body>
-  <header><div class="in">
-    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2 6 18h8l-2 12 14-17h-9z" fill="#f2c230"/></svg>RayoBot</a>
-    <nav><a href="#commands" data-t="navC">Comandos</a><a href="#support" data-t="navS">Soporte</a></nav>
-    <button class="lang" id="lang" type="button">English</button>
-  </div></header>
+  <svg class="defs" aria-hidden="true"><symbol id="rayo" viewBox="0 0 200 230">
+    <path d="M112 20 38 124h50L70 210 168 92h-52l28-72z" fill="#f2a91e" stroke="#f2a91e" stroke-width="26" stroke-linejoin="round" transform="translate(6 5)"/>
+    <path d="M112 20 38 124h50L70 210 168 92h-52l28-72z" fill="#ffd23f" stroke="#ffd23f" stroke-width="22" stroke-linejoin="round"/>
+    <g class="lids"><ellipse cx="86" cy="100" rx="10" ry="13" fill="#1a1838"/><ellipse cx="128" cy="96" rx="10" ry="13" fill="#1a1838"/><circle cx="89" cy="95" r="4" fill="#fff"/><circle cx="131" cy="91" r="4" fill="#fff"/></g>
+    <path d="M98 113q11 11 20-2" fill="none" stroke="#1a1838" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="70" cy="117" r="7" fill="#ff9a5c"/><circle cx="145" cy="109" r="7" fill="#ff9a5c"/>
+  </symbol></svg>
 
-  <main>
-    <section class="intro in">
-      <h1 data-t="h1">Bot de Discord para moderación, música, tickets y niveles</h1>
-      <p data-t="p1">Tiene 588 comandos y el prefijo es &gt;. Escribe &gt;help en tu servidor para verlos todos.</p>
-      <div class="act">
-        <a class="invite" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&amp;permissions=8&amp;scope=bot" target="_blank" rel="noopener noreferrer" data-t="invite">Invitar a mi servidor</a>
-        <a href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer" data-t="join">Servidor de soporte</a>
-      </div>
-      <p data-t="perm">Al invitarlo, Discord te pedirá darle permiso de administrador.</p>
-    </section>
-
-    <section class="ref in" id="commands">
-      <div class="side"><h2 data-t="navC">Comandos</h2><nav id="index"></nav></div>
+  <div class="sky">
+    <header class="in">
+      <a class="brand" href="./"><svg aria-hidden="true"><use href="#rayo"/></svg>RayoBot</a>
+      <nav><a href="#mod" data-en="Features">Funciones</a><a href="#commands" data-en="Commands">Comandos</a><a href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer" data-en="Support">Soporte</a></nav>
+      <button id="lang" type="button">EN</button>
+      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&amp;permissions=8&amp;scope=bot" target="_blank" rel="noopener noreferrer" data-en="Add bot">Añadir bot</a>
+    </header>
+    <main class="hero in">
       <div>
-        <div class="find">
-          <input id="q" type="search" autocomplete="off" placeholder="Buscar un comando" aria-label="Buscar un comando">
-          <p data-t="tip">Toca un comando para copiarlo.</p>
-        </div>
-        <div id="list"></div>
-        <p id="none" role="status"></p>
-        <noscript>Activa JavaScript para ver la lista, o escribe &gt;help en tu servidor.</noscript>
+        <h1 data-en="The bot that protects and livens up your Discord server">El bot que cuida y anima tu servidor de Discord</h1>
+        <p data-en="Moderation, music, tickets and levels in one bot, with 588 commands.">Moderación, música, tickets y niveles en un solo bot, con 588 comandos.</p>
+        <div class="acts"><a class="cta" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&amp;permissions=8&amp;scope=bot" target="_blank" rel="noopener noreferrer" data-en="Add to Discord">Añadir a Discord</a><a class="alt" href="#mod" data-en="See what it does">Ver qué hace</a></div>
+        <p class="note" data-en="Discord will ask you to give it administrator permission.">Discord te pedirá darle permiso de administrador.</p>
       </div>
-    </section>
+      <svg class="scene" viewBox="0 0 460 420" aria-hidden="true">
+        <circle cx="236" cy="196" r="178" fill="#5b50ea"/>
+        <g fill="#fff"><circle cx="70" cy="70" r="4"/><circle cx="392" cy="30" r="5"/><circle cx="430" cy="210" r="3"/><circle cx="34" cy="220" r="3"/><circle cx="318" cy="24" r="3"/></g>
+        <g class="float"><use href="#rayo" x="104" y="20" width="270" height="310"/></g>
+        <path d="M60 370a46 46 0 0 1 14-90 66 66 0 0 1 118-22 58 58 0 0 1 96 8 52 52 0 0 1 90 22 42 42 0 0 1 16 82z" fill="#fff"/>
+        
+        <g><rect x="6" y="96" width="122" height="52" rx="16" fill="#313338"/><path d="M96 140l26 22-6-26z" fill="#313338"/><text x="67" y="129" text-anchor="middle" fill="#fff" font-family="Rubik,sans-serif" font-weight="500" font-size="20">&gt;play lofi</text></g>
+        <g><rect x="362" y="64" width="96" height="52" rx="16" fill="#fff"/><path d="M384 108l-22 24 4-30z" fill="#fff"/><text x="410" y="97" text-anchor="middle" fill="#1a1838" font-family="Rubik,sans-serif" font-weight="700" font-size="20" data-en="On it!">¡Va!</text></g>
+      </svg>
+    </main>
+    <svg class="clouds" viewBox="0 0 1240 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V78c30-26 74-24 98 2 16-44 92-56 128-14 30-30 84-26 104 8 34-26 82-16 98 14 30-50 120-58 160-12 34-26 86-18 104 12 40-40 112-38 142 2 30-28 78-26 100 4 26-22 60-20 80-2 30-40 104-46 142-6 20-16 56-20 84-6v54z" fill="#352b9f" transform="translate(1240 0) scale(-1 1)"/><path d="M0 120V78c30-26 74-24 98 2 16-44 92-56 128-14 30-30 84-26 104 8 34-26 82-16 98 14 30-50 120-58 160-12 34-26 86-18 104 12 40-40 112-38 142 2 30-28 78-26 100 4 26-22 60-20 80-2 30-40 104-46 142-6 20-16 56-20 84-6v54z" fill="#17182d" transform="translate(0 24)"/></svg>
+  </div>
 
-    <section class="in" id="support"><div class="support">
-      <h2 data-t="navS">Soporte</h2>
-      <p><span data-t="sup">Para dudas, errores o sugerencias, entra al</span> <a href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer" data-t="sup2">servidor de Discord</a>.</p>
-      <p><span data-t="by">Hecho por</span> <a href="https://guns.lol/henrryg" target="_blank" rel="noopener noreferrer">Henrry</a>. <span data-t="also">También en</span> <a href="https://www.tiktok.com/@rayumacuin5" target="_blank" rel="noopener noreferrer">TikTok</a> <span data-t="and">y</span> <a href="https://kick.com/rayu3" target="_blank" rel="noopener noreferrer">Kick</a>.</p>
-    </div></section>
-  </main>
+  <section class="feat in" id="mod"><div class="copy"><h2 data-en="Remove troublemakers in one message">Saca a los pesados en un mensaje</h2><p data-en="Ban, mute, warn or lock a channel without leaving the chat.">Banea, silencia, avisa o cierra un canal sin salir del chat.</p><button class="cmd" type="button" data-copy="&gt;ban"><code>&gt;ban</code><span data-en="Copy">Copiar</span></button></div><div class="shot"><div class="dc" role="img" aria-label="Ejemplo: un moderador banea a un usuario y RayoBot lo confirma" data-en-label="Example: a moderator bans a user and RayoBot confirms it"><div class="ch"><span>#</span> <span data-en="general">general</span></div><div class="ms"><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ff9e7a"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#ff9e7a">Vale</b><p data-en="Hey, they are posting weird links again">Oigan, otra vez está mandando links raros</p></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7ee0c0"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#7ee0c0">Diego</b><p data-en="&gt;ban @free_gifts spam">&gt;ban @regalos_free spam</p></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5146e5"/><use href="#rayo" x="6" y="4" width="28" height="32"/></svg><div><b style="color:#ffd23f">RayoBot</b><i class="app">APP</i><div class="emb" style="border-color:#ff6b6b"><strong data-en="User banned">Usuario baneado</strong><dl><dt data-en="User">Usuario</dt><dd data-en="free_gifts">regalos_free</dd><dt data-en="Reason">Motivo</dt><dd>spam</dd><dt data-en="Moderator">Moderador</dt><dd>Diego</dd></dl></div></div></div></div></div></div></section>
+  <section class="feat in flip" id="nuke"><div class="copy"><h2 data-en="Your server is still there when you wake up">Tu servidor sigue ahí cuando despiertas</h2><p data-en="Antinuke stops mass role deletions and ban waves. Whitelist the people you trust and turn on night mode.">El antinuke frena borrados masivos de roles y oleadas de baneos. Pon a tu gente de confianza en la lista blanca y activa el modo nocturno.</p><button class="cmd" type="button" data-copy="&gt;antinuke enable"><code>&gt;antinuke enable</code><span data-en="Copy">Copiar</span></button></div><div class="shot"><div class="dc" role="img" aria-label="Ejemplo: RayoBot frena un borrado masivo de roles" data-en-label="Example: RayoBot stops a mass role deletion"><div class="ch"><span>#</span> <span data-en="logs">registro</span></div><div class="ms"><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5146e5"/><use href="#rayo" x="6" y="4" width="28" height="32"/></svg><div><b style="color:#ffd23f">RayoBot</b><i class="app">APP</i><div class="emb" style="border-color:#ff6b6b"><strong data-en="Attack stopped">Ataque frenado</strong><p data-en="new_staff tried to delete 12 roles in 4 seconds.">staff_nuevo intentó borrar 12 roles en 4 segundos.</p><dl><dt data-en="Action">Acción</dt><dd data-en="Banned">Baneado</dd><dt data-en="Night mode">Modo nocturno</dt><dd data-en="On">Activo</dd></dl></div></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7ee0c0"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#7ee0c0">Diego</b><p data-en="Phew. And I was asleep">Uf. Y yo dormido</p></div></div></div></div></div></section>
+  <section class="feat in" id="music"><div class="copy"><h2 data-en="Music around the clock">Música a toda hora</h2><p data-en="Paste a link or type a name. There is a queue, filters, loop and autoplay so voice chat never goes quiet.">Pega un link o escribe el nombre. Hay cola, filtros, repetición y autoplay para que el canal de voz nunca quede en silencio.</p><button class="cmd" type="button" data-copy="&gt;play"><code>&gt;play</code><span data-en="Copy">Copiar</span></button></div><div class="shot has"><svg class="peek" viewBox="0 0 200 230" aria-hidden="true"><use href="#rayo" width="200" height="230"/><path d="M52 112C48 44 152 34 160 100" fill="none" stroke="#ff7a9c" stroke-width="12" stroke-linecap="round"/><rect x="36" y="92" width="25" height="42" rx="12" fill="#ff7a9c"/><rect x="149" y="84" width="25" height="42" rx="12" fill="#ff7a9c"/></svg><div class="dc" role="img" aria-label="Ejemplo: RayoBot pone una canción y muestra la cola" data-en-label="Example: RayoBot plays a song and shows the queue"><div class="ch"><span>#</span> <span data-en="music">musica</span></div><div class="ms"><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#c3a6ff"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#c3a6ff">Sofi</b><p>&gt;play lofi</p></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5146e5"/><use href="#rayo" x="6" y="4" width="28" height="32"/></svg><div><b style="color:#ffd23f">RayoBot</b><i class="app">APP</i><div class="emb" style="border-color:#ffd23f"><div class="song"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#7c5cff"/><circle cx="42" cy="22" r="10" fill="#ffd23f"/><path d="M0 50 18 32l14 14 12-10 20 18v2a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#2b2170"/></svg><div><small data-en="Now playing">Sonando ahora</small><strong data-en="Late night lofi">Lofi para la madrugada</strong></div></div><div class="bar"><i style="width:38%"></i></div><div class="times"><span>1:12</span><span>3:08</span></div><div class="ctl"><span><svg viewBox="0 0 20 20"><path d="M4 4h2v12H4zM16 4v12L7 10z"/></svg></span><span><svg viewBox="0 0 20 20"><path d="M5 4h3.5v12H5zM11.500 4H15v12h-3.500z"/></svg></span><span><svg viewBox="0 0 20 20"><path d="M14 4h2v12h-2zM4 4v12l9-6z"/></svg></span></div></div><p class="sub" data-en="In queue: 4 songs">En cola: 4 canciones</p></div></div></div></div></div></section>
+  <section class="feat in flip" id="tickets"><div class="copy"><h2 data-en="Help your people in private">Atiende a tu gente en privado</h2><p data-en="Every question opens its own channel. Your team claims it, solves it and keeps the transcript.">Cada duda abre su propio canal. Tu equipo lo reclama, lo resuelve y guarda la transcripción.</p><button class="cmd" type="button" data-copy="&gt;ticket setup"><code>&gt;ticket setup</code><span data-en="Copy">Copiar</span></button></div><div class="shot"><div class="dc" role="img" aria-label="Ejemplo: un miembro abre un ticket y el equipo lo atiende" data-en-label="Example: a member opens a ticket and the team takes it"><div class="ch"><span>#</span> <span data-en="ticket-0042">ticket-0042</span></div><div class="ms"><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5146e5"/><use href="#rayo" x="6" y="4" width="28" height="32"/></svg><div><b style="color:#ffd23f">RayoBot</b><i class="app">APP</i><div class="emb" style="border-color:#ffd23f"><strong data-en="Ticket opened">Ticket abierto</strong><p data-en="Tell us what you need. A moderator will reply here.">Cuéntanos qué necesitas. Un moderador te responde aquí.</p></div><div class="btns"><span class="go" data-en="Claim">Reclamar</span><span class="no" data-en="Close">Cerrar</span></div></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#8fc7ff"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#8fc7ff">Leo</b><p data-en="My subscriber role is not showing up">No me aparece mi rol de suscriptor</p></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ff9e7a"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#ff9e7a">Vale</b><p data-en="On it, give me a minute">Ya lo reviso, dame un minuto</p></div></div></div></div></div></section>
+  <section class="feat in" id="levels"><div class="copy"><h2 data-en="Reward the ones who are always there">Premia a los que siempre están</h2><p data-en="Members level up by taking part and earn rewards.">Tus miembros suben de nivel al participar y ganan recompensas.</p><button class="cmd" type="button" data-copy="&gt;level status"><code>&gt;level status</code><span data-en="Copy">Copiar</span></button></div><div class="shot"><div class="dc" role="img" aria-label="Ejemplo: RayoBot felicita a un miembro que subió de nivel" data-en-label="Example: RayoBot congratulates a member who leveled up"><div class="ch"><span>#</span> <span data-en="levels">niveles</span></div><div class="ms"><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5146e5"/><use href="#rayo" x="6" y="4" width="28" height="32"/></svg><div><b style="color:#ffd23f">RayoBot</b><i class="app">APP</i><p data-en="Sofi reached level 12!">¡Sofi subió al nivel 12!</p><div class="rank"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#c3a6ff"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><div class="rt"><strong>Sofi</strong><span data-en="Level 12">Nivel 12</span></div><div class="bar"><i style="width:64%"></i></div><small data-en="640 of 1000 XP">640 de 1000 XP</small></div></div></div></div><div class="m"><svg class="av" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#8fc7ff"/><circle cx="20" cy="16" r="7" fill="#fff" opacity=".9"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff" opacity=".9"/></svg><div><b style="color:#8fc7ff">Leo</b><p data-en="Three levels ahead of me, no way">Me lleva tres niveles, no puede ser</p></div></div></div></div></div></section>
+
+  <section class="extra in">
+    <h2 data-en="And for the rest of the day">Y para el resto del día</h2>
+    <ul><li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#7ee0c0"/><path d="M12 30V21M21 30V12M30 30v-6" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Polls">Encuestas</span></li><li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#ffd23f"/><circle cx="21" cy="21" r="10" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 15v6l4 3" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Reminders">Recordatorios</span></li><li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#8fc7ff"/><path d="M10 12h22v15H20l-6 5v-5h-4zM16 19.500h10" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Translation">Traducciones</span></li><li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#ff9e7a"/><circle cx="21" cy="21" r="5" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9v2M21 31v2M9 21h2M31 21h2M13 13l1 1M28 28l1 1M29 13l-1 1M14 28l-1 1" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Weather">El clima</span></li><li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#c3a6ff"/><path d="M14 15h14a6 6 0 0 1 6 7l-1 6-6-3H15l-6 3-1-6a6 6 0 0 1 6-7zM15 18v4M13 20h4M27 20h.1" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Trivia and minigames">Trivias y minijuegos</span></li><li><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#ff7a9c"/><path d="M13 27V20a8 8 0 0 1 16 0v7l2 2H11zM19 33h4" fill="none" stroke="#1a1838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="TikTok, Kick and Instagram alerts">Alertas de TikTok, Kick e Instagram</span></li></ul>
+  </section>
+
+  <section class="cmds" id="commands"><div class="in">
+    <div class="chead"><div><h2 data-en="Commands">Comandos</h2><p data-en="Tap one to copy it. Use &gt;help to see all 588 in your server.">Toca uno para copiarlo. Con &gt;help ves los 588 en tu servidor.</p></div>
+    <input id="q" type="search" autocomplete="off" aria-label="Buscar un comando" placeholder="Buscar un comando"></div>
+    <div id="cats"></div><div id="list"></div><p id="none" role="status"></p>
+  </div></section>
+
+  <section class="sky end"><div class="in">
+    <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#rayo"/></svg>
+    <h2 data-en="Bring Rayo to your server">Llévate a Rayo a tu servidor</h2>
+    <div class="acts"><a class="cta" href="https://discord.com/oauth2/authorize?client_id=1439655338147184764&amp;permissions=8&amp;scope=bot" target="_blank" rel="noopener noreferrer" data-en="Add to Discord">Añadir a Discord</a><a class="alt" href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer" data-en="Join the support server">Entrar al servidor de soporte</a></div>
+  </div><svg class="clouds" viewBox="0 0 1240 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V78c30-26 74-24 98 2 16-44 92-56 128-14 30-30 84-26 104 8 34-26 82-16 98 14 30-50 120-58 160-12 34-26 86-18 104 12 40-40 112-38 142 2 30-28 78-26 100 4 26-22 60-20 80-2 30-40 104-46 142-6 20-16 56-20 84-6v54z" fill="#352b9f" transform="translate(1240 0) scale(-1 1)"/><path d="M0 120V78c30-26 74-24 98 2 16-44 92-56 128-14 30-30 84-26 104 8 34-26 82-16 98 14 30-50 120-58 160-12 34-26 86-18 104 12 40-40 112-38 142 2 30-28 78-26 100 4 26-22 60-20 80-2 30-40 104-46 142-6 20-16 56-20 84-6v54z" fill="#17182d" transform="translate(0 24)"/></svg></section>
+
+  <footer class="in">
+    <p><span data-en="Made by">Hecho por</span> <a href="https://guns.lol/henrryg" target="_blank" rel="noopener noreferrer">Henrry</a></p>
+    <a href="https://dsc.gg/rayo" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://www.tiktok.com/@rayumacuin5" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a href="https://kick.com/rayu3" target="_blank" rel="noopener noreferrer">Kick</a>
+    <p class="fine" data-en="The chats on this page are examples. The bot messages may look different.">Las conversaciones de esta página son ejemplos. Los mensajes del bot pueden verse distintos.</p>
+  </footer>
 
   <script>
-    // Every text is [Spanish, English]. To add a command, add a line: ['command', 'español', 'English'].
+    // Spanish is the text in the page; English is in each data-en attribute.
+    // To add a command, add a line: ['command', 'español', 'English'].
     const CATS = [
       {name:['Moderación','Moderation'], about:['Avisa, silencia o expulsa sin salir del chat.','Warn, mute or remove people without leaving the chat.'], cmds:[
         ['ban @user [motivo]','Banea a un usuario','Ban a user'],['kick','Expulsa a un usuario','Kick a user'],['mute','Silencia a un usuario','Mute a user'],
@@ -136,70 +200,56 @@
       {name:['Y más','And more'], about:['Encuestas, recordatorios, traducciones, clima, trivias, minijuegos y alertas de TikTok, Kick e Instagram.','Polls, reminders, translation, weather, trivia, minigames and alerts for TikTok, Kick and Instagram.'], cmds:[
         ['help','Muestra todos los comandos','Show every command'],['help moderation','Muestra la ayuda de una categoría','Show help for one category']]}
     ];
-    const EN = {
-      navC:'Commands', navS:'Support', h1:'Discord bot for moderation, music, tickets and levels',
-      p1:'It has 588 commands and the prefix is >. Type >help in your server to see them all.',
-      invite:'Invite to my server', join:'Support server', perm:'When you invite it, Discord will ask you to give it administrator permission.',
-      tip:'Tap a command to copy it.', sup:'For questions, bugs or suggestions, join the', sup2:'Discord server', by:'Made by', also:'Also on', and:'and'
-    };
     const UI = {
-      find:['Buscar un comando','Search for a command'], copied:['Copiado','Copied'], failed:['No se pudo copiar','Could not copy'],
-      none:['No está en esta lista. Escribe >help en tu servidor para ver todos los comandos.','Not in this list. Type >help in your server to see every command.']
+      find:['Buscar un comando','Search for a command'], copy:['Copiar','Copy'], copied:['Copiado','Copied'], failed:['No se pudo copiar','Could not copy'],
+      none:['No está en esta lista. Escribe >help en tu servidor para ver todos.','Not in this list. Type >help in your server to see them all.']
     };
+    const TITLE = [document.title, 'RayoBot: moderation, music and tickets for Discord'];
     const $ = id => document.getElementById(id);
     const make = (tag, text) => { const e = document.createElement(tag); if(text) e.textContent = text; return e; };
     const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const texts = document.querySelectorAll('[data-t]'), ES = {};
-    texts.forEach(e => ES[e.dataset.t] = e.textContent);
-    let L = 0; // 0 = Spanish, 1 = English
+    const texts = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
+    const labels = [...document.querySelectorAll('[data-en-label]')].map(e => [e, e.getAttribute('aria-label'), e.dataset.enLabel]);
+    let L = 0, cat = 0; // L: 0 = Spanish, 1 = English
 
     async function copy(cmd, note, text){
       let ok = true;
       try { await navigator.clipboard.writeText(cmd); } catch { ok = false; }
       note.textContent = UI[ok ? 'copied' : 'failed'][L];
       note.className = 'ok';
+      note.setAttribute('aria-live', 'polite');
       clearTimeout(note.timer);
-      note.timer = setTimeout(() => { note.textContent = text; note.className = ''; }, 1400);
+      note.timer = setTimeout(() => { note.textContent = text(); note.className = ''; }, 1400);
     }
+    document.querySelectorAll('.cmd').forEach(b => b.onclick = () => copy(b.dataset.copy, b.querySelector('span'), () => UI.copy[L]));
+
     function draw(){
       const q = plain($('q').value.trim().replace(/^[>\/]/, ''));
-      $('list').replaceChildren();
-      CATS.forEach((c, i) => {
-        const cmds = c.cmds.filter(x => plain([...x, ...c.name].join(' ')).includes(q));
-        if(!cmds.length) return;
-        const box = make('section'), ul = make('ul');
-        box.className = 'group'; box.id = 'c' + i;
-        box.append(make('h3', c.name[L]), make('p', c.about[L]), ul);
-        cmds.forEach(x => {
-          const shown = '>' + (L ? x[0].replace('motivo','reason').replace('busqueda','search') : x[0]);
-          const li = make('li'), b = make('button', shown), note = make('span', x[1 + L]);
-          b.type = 'button';
-          note.setAttribute('aria-live', 'polite');
-          b.onclick = () => copy('>' + x[0].replace(/\s*[\[@].*$/, ''), note, x[1 + L]);
-          li.append(b, note); ul.append(li);
-        });
-        $('list').append(box);
-      });
-      $('none').textContent = $('list').children.length ? '' : UI.none[L];
+      [...$('cats').children].forEach((b, i) => { b.textContent = CATS[i].name[L]; b.setAttribute('aria-pressed', String(!q && i === cat)); });
+      const found = q ? CATS.flatMap(c => c.cmds.filter(x => plain([...x, ...c.name].join(' ')).includes(q))) : CATS[cat].cmds;
+      $('list').replaceChildren(...found.map(x => {
+        const b = make('button'), note = make('span', x[1 + L]);
+        b.type = 'button';
+        b.append(make('code', '>' + (L ? x[0].replace('motivo','reason').replace('busqueda','search') : x[0])), note);
+        b.onclick = () => copy('>' + x[0].replace(/\s*[\[@].*$/, ''), note, () => x[1 + L]);
+        return b;
+      }));
+      $('none').textContent = found.length ? '' : UI.none[L];
     }
+    CATS.forEach((c, i) => { const b = make('button'); b.type = 'button'; b.onclick = () => { cat = i; $('q').value = ''; draw(); }; $('cats').append(b); });
+    $('q').addEventListener('input', draw);
+
     function setLang(n){
       L = n;
       document.documentElement.lang = L ? 'en' : 'es';
-      document.title = L ? 'RayoBot, Discord bot' : 'RayoBot, bot de Discord';
-      texts.forEach(e => e.textContent = (L ? EN : ES)[e.dataset.t]);
-      $('lang').textContent = L ? 'Español' : 'English';
-      $('lang').lang = L ? 'es' : 'en';
-      $('q').placeholder = UI.find[L];
-      $('q').setAttribute('aria-label', UI.find[L]);
-      $('index').replaceChildren(...CATS.map((c, i) => {
-        const a = make('a', c.name[L]);
-        a.href = '#c' + i;
-        a.onclick = () => { $('q').value = ''; draw(); };
-        return a;
-      }));
+      document.title = TITLE[L];
+      texts.forEach(x => x[0].textContent = x[1 + L]);
+      labels.forEach(x => x[0].setAttribute('aria-label', x[1 + L]));
+      $('lang').textContent = L ? 'ES' : 'EN';
+      $('lang').setAttribute('aria-label', L ? 'ES, cambiar a español' : 'EN, switch to English');
+      $('q').placeholder = UI.find[L]; $('q').setAttribute('aria-label', UI.find[L]);
       draw();
     }
-    $('q').addEventListener('input', draw);
     $('lang').onclick = () => { setLang(L ? 0 : 1); try { localStorage.setItem('lang', L); } catch {} };
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch {}
